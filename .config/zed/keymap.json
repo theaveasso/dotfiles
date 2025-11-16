@@ -1,0 +1,42 @@
+[
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {
+      "j j": "vim::NormalBefore"
+    }
+  },
+  {
+    "context": "Editor && vim_mode == visual && !VimWaiting && !menu",
+    "bindings": {
+      "g c c": "editor::ToggleComments"
+    }
+  },
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      "g i": "editor::ToggleCodeActions",
+      "g c": "editor::ToggleComments"
+    }
+  },
+  {
+    "context": "Editor && vim_mode == normal && !VimWaiting && !menu",
+    "bindings": {
+      "space e": "editor::Hover",
+      "space s v": "pane::SplitRight",
+      "space s h": "pane::SplitDown",
+      "s h": "workspace::ActivatePaneLeft",
+      "s l": "workspace::ActivatePaneRight",
+      "s k": "workspace::ActivatePaneUp",
+      "s j": "workspace::ActivatePaneDown",
+      "s m": "tab_switcher::Toggle",
+      "space f f": "file_finder::Toggle",
+      "ctrl-w h": "workspace::ToggleLeftDock",
+      "ctrl-w l": "workspace::ToggleRightDock",
+      "ctrl-w j": "workspace::ToggleBottomDock",
+      "[ e": "editor::GoToDiagnostic",
+      "] e": "editor::GoToHunk",
+      "[ g": "editor::GoToDiagnostic",
+      "] g": "editor::GoToPreviousHunk"
+    }
+  }
+]
