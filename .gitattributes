@@ -1,0 +1,11 @@
+# This repo is checked out on both Linux and Windows, so line endings are
+# pinned here rather than left to each machine's core.autocrlf setting.
+
+# LF everywhere by default. Shell scripts especially: a CRLF gf-install-*.sh
+# fails on Linux with "bad interpreter: /bin/sh^M".
+* text=auto eol=lf
+
+# Windows-only, and conventionally CRLF.
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf

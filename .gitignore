@@ -1,0 +1,15 @@
+# ── herdr ─────────────────────────────────────────────────────────────
+# herdr writes logs, live sockets and session state beside its config, so
+# only config.toml is tracked. This is an allowlist rather than a blocklist
+# on purpose: herdr is a preview build and keeps inventing new state files,
+# which a blocklist would silently start committing.
+.config/herdr/*
+!.config/herdr/config.toml
+
+# ── OS and editor cruft ───────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# nvim keeps its own rules in .config/nvim/.gitignore

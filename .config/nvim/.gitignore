@@ -1,0 +1,11 @@
+# Editor and OS cruft
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Local machine overrides, not shared
+lua/config/local.lua
+
+# Build artifacts, if any tooling ever drops them here
+build/

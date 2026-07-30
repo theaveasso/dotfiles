@@ -1,0 +1,110 @@
+onboarding = false
+# herdr configuration
+# Location: C:\Users\User\AppData\Roaming\herdr\config.toml
+# Reload without restarting:  herdr server reload-config   (or prefix+shift+r)
+# Full reference:             herdr --default-config
+
+[theme]
+name = "gruvbox"
+
+[terminal]
+# New panes/tabs inherit the directory of the pane you split from.
+# This is what makes "start herdr anywhere" behave sanely.
+new_cwd = "follow"
+
+[update]
+channel = "preview"
+
+
+# ─────────────────────────────────────────────────────────────
+# KEYS — vim-first
+# ─────────────────────────────────────────────────────────────
+[keys]
+# ctrl+a instead of the default ctrl+b, so ctrl+b stays free for paging.
+prefix = "ctrl+a"
+
+# Pane focus, vim-style. (These are herdr's defaults; written out so the
+# mapping is visible in one place and easy to change.)
+focus_pane_left  = "prefix+h"
+focus_pane_down  = "prefix+j"
+focus_pane_up    = "prefix+k"
+focus_pane_right = "prefix+l"
+
+# Navigate-mode movement — plain keys, no prefix. Arrows stay as aliases.
+navigate_pane_left  = "h"
+navigate_pane_down  = "j"
+navigate_pane_up    = "k"
+navigate_pane_right = "l"
+
+# Splits: v = vertical, - = horizontal (same shape as vim's :vsplit / :split)
+split_vertical   = "prefix+v"
+split_horizontal = "prefix+minus"
+zoom             = "prefix+z"
+close_pane       = "prefix+x"
+
+# Jump straight to the next agent that wants you. Unset by default —
+# this is the single most useful binding for multi-agent work.
+# Prefix-only by preference. Note for future edits: do NOT use ctrl+alt+*
+# here — on Windows/ConPTY herdr's raw_input decoder fails to reassemble
+# the alt chord, times out, and leaks a bare ESC into the pane.
+next_agent     = "prefix+shift+j"
+previous_agent = "prefix+shift+k"
+
+# Toggle back to the pane you came from.
+last_pane = "prefix+space"
+
+# Plain digits jump straight to an agent — the fast path.
+# switch_tab is cleared so the digits are free for this.
+focus_agent = "prefix+1..9"
+switch_tab  = ""
+
+# Spaces on shift+digit, keeping plain digits free for agents.
+switch_workspace = "prefix+shift+1..9"
+
+# Cycle spaces left/right — unbound by default in herdr.
+# Mnemonic: capital H/L walk the spaces list the way h/l walk panes.
+previous_workspace = "prefix+shift+h"
+next_workspace     = "prefix+shift+l"
+
+
+# ─────────────────────────────────────────────────────────────
+# UI
+# ─────────────────────────────────────────────────────────────
+[ui]
+# "spaces" keeps agents in stable space order, so the digit you press for
+# focus_agent (ctrl+a 1..9) always means the same agent. "priority" floats
+# blocked agents to the top, which is nicer to read but renumbers them.
+# Stable order wins here because the numbers are printed in the labels.
+agent_panel_sort = "spaces"
+
+accent = "cyan"
+pane_borders = true
+show_agent_labels_on_pane_borders = true
+hide_tab_bar_when_single_tab = true
+
+# Don't interrupt with a name prompt on every new tab.
+prompt_new_tab_name = false
+
+# "auto" draws herdr's own cursor on native Windows to dodge ConPTY
+# cursor flicker. Leave this alone on Windows.
+host_cursor = "auto"
+
+# Agent rows. "pane" renders the pane label, which is the only field that
+# accepts a leading digit (agent names must start with a lowercase letter).
+# So the hotkey number lives in the pane label and leads the row.
+[ui.sidebar.agents]
+rows = [
+  ["state_icon", { token = "pane", bold = true }],
+  [{ token = "workspace", dim = true }, "terminal_title_stripped"],
+]
+
+# Desktop notification when a background agent changes state.
+[ui.toast]
+delivery = "system"
+delay_seconds = 1
+
+[ui.sound]
+# Disabled: herdr's bundled player exits with code 1 on this Windows preview
+# build, so every notification logged a warning and played nothing.
+# Desktop toasts above still fire. Re-test after a herdr update.
+enabled = false

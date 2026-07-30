@@ -3,14 +3,12 @@
 sudo pacman -Syu --noconfirm
 
 echo "Installing Neovim Editor..."
-sudo pacman -S --needed --noconfirm nvim
+sudo pacman -S --needed --noconfirm neovim
 sudo pacman -S --needed --noconfirm ttf-jetbrains-mono-nerd
-sudo pacman -S --needed --noconfirm repgrep
+sudo pacman -S --needed --noconfirm ripgrep
 
-NVIM_DIR="$HOME/.dotfiles/.config/nvim"
-if [ ! -d "$NVIM_DIR" ]; then
-	git clone https://github.com/NvChad/starter $NVIM_DIR
-fi
+# No nvim config bootstrap here: .config/nvim is tracked in this repo and
+# stow links it into place. Cloning a starter config would fight with it.
 
 echo "Installing Zed Editor..."
 curl -f https://zed.dev/install.sh | sh
