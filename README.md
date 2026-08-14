@@ -9,10 +9,10 @@ Linux uses GNU stow; Windows uses `install.ps1`.
 .config/
   nvim/               Neovim config (plain files, tracked here)
   herdr/config.toml   herdr config -- only this file is tracked
+  zed/                Zed config -- three files, linked individually
   fish/               Linux only
   hypr/               Linux only
   waybar/             Linux only
-  zed/                Linux only
 install.ps1           Windows linker
 gf-install-*.sh       Arch bootstrap scripts
 ```
@@ -21,13 +21,20 @@ gf-install-*.sh       Arch bootstrap scripts
 
 `nvim` is the one config whose path differs between platforms -- it is XDG on
 Linux but `LOCALAPPDATA` on Windows, which has no `~/.config` counterpart.
-herdr is XDG-clean on both (`APPDATA` is the `XDG_CONFIG_HOME` equivalent).
+herdr and Zed are XDG-clean on both (`APPDATA` is the `XDG_CONFIG_HOME`
+equivalent).
 
 | Repo path | Linux | Windows |
 | --- | --- | --- |
 | `.config/nvim/` | `~/.config/nvim` | `%LOCALAPPDATA%\nvim` |
 | `.config/herdr/config.toml` | `~/.config/herdr/config.toml` | `%APPDATA%\herdr\config.toml` |
-| `.config/{fish,hypr,waybar,zed}/` | `~/.config/<name>` | not linked |
+| `.config/zed/{settings,keymap,tasks}.json` | `~/.config/zed/<name>` | `%APPDATA%\Zed\<name>` |
+| `.config/{fish,hypr,waybar}/` | `~/.config/<name>` | not linked |
+
+Zed gets three file links rather than one directory link because `%APPDATA%\Zed`
+is not config-only -- it also holds Zed's database, logs and installed
+extensions, none of which belong in this repo. Same reasoning as herdr, enforced
+by the link table instead of `.gitignore`.
 
 ## Setup -- Linux (Arch)
 
@@ -75,8 +82,15 @@ points at this repo is left alone; one pointing elsewhere is skipped unless you
 pass `-Force`.
 
 Without Developer Mode, directory links fall back to junctions (no privileges
-needed), but `herdr`'s single-file `config.toml` link will fail -- a junction
-cannot point at a file.
+needed), but the single-file links -- `herdr`'s `config.toml` and Zed's three --
+will fail. A junction cannot point at a file.
+
+Links are created with `cmd`'s `mklink`, not `New-Item -ItemType SymbolicLink`.
+Developer Mode only waives the privilege check for callers that pass
+`SYMBOLIC_LINK_FLAG_ALLOW_UNPRIVILEGED_CREATE` to `CreateSymbolicLink`, and
+PowerShell 5.1 does not -- that support arrived in PowerShell 7. So `New-Item`
+fails unelevated with "Administrator privilege required" even with Developer
+Mode on, while `mklink` succeeds. Do not swap it back.
 
 ## Notes
 

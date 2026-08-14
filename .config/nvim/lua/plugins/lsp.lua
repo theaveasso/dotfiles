@@ -63,6 +63,10 @@ local servers = {
   ruff = {},
 
   ols = {},
+
+  -- Ships inside the Vulkan SDK, which bootstrap.ps1 already puts on PATH.
+  -- Not the same project as lspconfig's `slang_server`, which is SystemVerilog.
+  slangd = { cmd = { resolve_exe 'slangd' } },
 }
 
 -- Mason installs basedpyright and ruff from PyPI. Python 3.14 has no wheels
@@ -73,6 +77,7 @@ local servers = {
 local installed_outside_mason = {
   basedpyright = true,
   ruff = true,
+  slangd = true, -- Vulkan SDK; Mason has no package for it
 }
 
 local mason_servers = {}

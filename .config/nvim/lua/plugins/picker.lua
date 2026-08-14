@@ -46,6 +46,8 @@ map('n', '<leader>sh', builtin.help_tags, { desc = 'Search help' })
 map('n', '<leader>sk', builtin.keymaps, { desc = 'Search keymaps' })
 map('n', '<leader>s.', builtin.oldfiles, { desc = 'Search recent files' })
 
+map('n', '<C-p>', builtin.find_files, { desc = 'Find files' })
+
 map('n', '<leader>/', function()
   builtin.current_buffer_fuzzy_find(themes.get_dropdown { previewer = false })
 end, { desc = 'Fuzzy search in current buffer' })

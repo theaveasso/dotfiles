@@ -22,7 +22,7 @@ o.splitbelow = true
 o.list = true
 o.inccommand = 'split' -- live preview of :%s
 o.cursorline = true
-o.scrolloff = 10
+o.scrolloff = 30
 o.confirm = true -- prompt instead of failing on :q with unsaved changes
 
 o.termguicolors = true
@@ -31,7 +31,7 @@ o.termguicolors = true
 -- replacing per-plugin border configuration.
 o.winborder = 'rounded'
 
-vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
+vim.opt.listchars = { tab = '  ', trail = '·', nbsp = '␣' }
 
 -- Joining the system clipboard can be slow on Windows; defer it so it never
 -- blocks startup.

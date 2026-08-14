@@ -1,5 +1,18 @@
 [
   {
+    "context": "Terminal",
+    "bindings": {
+      "alt-k": "workspace::FocusCenterPane"
+    }
+  },
+  {
+    "context": "Editor && mode == full",
+    "bindings": {
+      "alt-j": "terminal_panel::ToggleFocus",
+      "alt-h": "terminal_panel::ToggleFocus"
+    }
+  },
+  {
     "context": "Editor && vim_mode == insert",
     "bindings": {
       "j j": "vim::NormalBefore"
@@ -19,9 +32,18 @@
     }
   },
   {
+    "context": "vim_mode == normal && !menu",
+    "bindings": {
+      "space g g": ["task::Spawn", { "task_name": "lazygit", "reveal_target": "dock" }],
+      "space q": ["pane::CloseActiveItem", { "close_pinned": false }],
+      "space b d": ["pane::CloseActiveItem", { "close_pinned": false }]
+    }
+  },
+  {
     "context": "Editor && vim_mode == normal && !VimWaiting && !menu",
     "bindings": {
       "space e": "editor::Hover",
+      "space f f": "file_finder::Toggle",
       "space s v": "pane::SplitRight",
       "space s h": "pane::SplitDown",
       "s h": "workspace::ActivatePaneLeft",
@@ -29,7 +51,6 @@
       "s k": "workspace::ActivatePaneUp",
       "s j": "workspace::ActivatePaneDown",
       "s m": "tab_switcher::Toggle",
-      "space f f": "file_finder::Toggle",
       "ctrl-w h": "workspace::ToggleLeftDock",
       "ctrl-w l": "workspace::ToggleRightDock",
       "ctrl-w j": "workspace::ToggleBottomDock",

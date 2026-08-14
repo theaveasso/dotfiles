@@ -23,12 +23,19 @@ ts.setup {
 -- `install` defaults to MAX_JOBS = 100, which would compile the whole list at
 -- once -- the parallel-compile load spike this config has always avoided.
 -- Cap it instead of trickling languages in one at a time.
+-- c, cpp and hlsl are not edited directly. They are here because `install`
+-- writes queries as well as parsers, and slang/indents.scm is
+-- `; inherits: hlsl` -> cpp -> c. Without them that chain resolves to nothing,
+-- so Slang buffers get no brace indenting at all -- Enter lands at column 0.
 ts.install({
   'bash',
+  'c',
+  'cpp',
   'css',
   'diff',
   'git_rebase',
   'gitcommit',
+  'hlsl',
   'html',
   'javascript',
   'json',
@@ -39,6 +46,7 @@ ts.install({
   'python',
   'query',
   'regex',
+  'slang',
   'toml',
   'tsx',
   'typescript',
@@ -51,6 +59,11 @@ ts.install({
 -- filetype has to be pointed at the json parser explicitly or it silently gets
 -- no highlighting.
 vim.treesitter.language.register('json', 'jsonc')
+
+-- Neovim detects *.slang as the `shaderslang` filetype, but the parser is named
+-- `slang`. Without this the FileType handler below finds no language and every
+-- Slang shader loads with no highlighting, no indent and no textobjects.
+vim.treesitter.language.register('slang', 'shaderslang')
 
 local group = vim.api.nvim_create_augroup('user-treesitter', { clear = true })
 

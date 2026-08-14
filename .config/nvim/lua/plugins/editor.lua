@@ -28,6 +28,9 @@ require('mini.surround').setup {
   },
 }
 
+-- gS toggles the block under the cursor between one line and many.
+require('mini.splitjoin').setup {}
+
 local flash = require 'flash'
 flash.setup {}
 
